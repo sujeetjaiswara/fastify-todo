@@ -1,41 +1,41 @@
-# Fastify TODO API
+# ✅ Fastify TODO API
 
 A RESTful TODO API built with Fastify, TypeScript, Drizzle ORM, and PostgreSQL.
 
-## Tech Stack
+## 🛠️ Tech Stack
 
-- **Runtime:** Node.js with TypeScript
-- **Framework:** Fastify
-- **ORM:** Drizzle ORM
-- **Database:** PostgreSQL
+- ⚡ **Runtime:** Node.js with TypeScript
+- 🚀 **Framework:** Fastify
+- 🗃️ **ORM:** Drizzle ORM
+- 🐘 **Database:** PostgreSQL
 
-## Prerequisites
+## 📋 Prerequisites
 
-- Node.js >= 18
-- PostgreSQL
+- 📦 Node.js >= 18
+- 🐘 PostgreSQL
 
-## Setup
+## ⚙️ Setup
 
-1. Install dependencies:
+1. 📥 Install dependencies:
 
 ```bash
 npm install
 ```
 
-2. Create a `.env` file in the project root:
+2. 🔐 Create a `.env` file in the project root:
 
 ```
 DATABASE_URL=postgresql://user:password@localhost:5432/fastify_todo
 ```
 
-3. Generate and run database migrations:
+3. 🗄️ Generate and run database migrations:
 
 ```bash
 npm run db:generate
 npm run db:migrate
 ```
 
-4. Start the development server:
+4. 🚀 Start the development server:
 
 ```bash
 npm run dev
@@ -43,20 +43,20 @@ npm run dev
 
 The server starts on `http://localhost:3000` by default. Set the `PORT` environment variable to change it.
 
-## Scripts
+## 📜 Scripts
 
 | Script | Description |
 |---|---|
-| `npm run dev` | Start dev server with hot reload |
-| `npm run build` | Compile TypeScript |
-| `npm start` | Build and start production server |
-| `npm run db:generate` | Generate database migrations |
-| `npm run db:migrate` | Apply pending migrations |
-| `npm run db:studio` | Open Drizzle Studio (visual DB browser) |
+| `npm run dev` | 🔄 Start dev server with hot reload |
+| `npm run build` | 🏗️ Compile TypeScript |
+| `npm start` | 🚀 Build and start production server |
+| `npm run db:generate` | 📝 Generate database migrations |
+| `npm run db:migrate` | ⬆️ Apply pending migrations |
+| `npm run db:studio` | 🔍 Open Drizzle Studio (visual DB browser) |
 
-## API Endpoints
+## 🌐 API Endpoints
 
-### Health Check
+### 💚 Health Check
 
 ```
 GET /health
@@ -64,17 +64,17 @@ GET /health
 
 Returns `{ "status": "ok" }`.
 
-### Todos
+### 📝 Todos
 
 | Method | Endpoint | Description |
 |---|---|---|
-| `GET` | `/api/todos` | List all todos |
-| `GET` | `/api/todos/:id` | Get a todo by ID |
-| `POST` | `/api/todos` | Create a new todo |
-| `PUT` | `/api/todos/:id` | Update a todo |
-| `DELETE` | `/api/todos/:id` | Delete a todo |
+| 🟢 `GET` | `/api/todos` | List all todos |
+| 🔵 `GET` | `/api/todos/:id` | Get a todo by ID |
+| 🟡 `POST` | `/api/todos` | Create a new todo |
+| 🟠 `PUT` | `/api/todos/:id` | Update a todo |
+| 🔴 `DELETE` | `/api/todos/:id` | Delete a todo |
 
-#### Create a Todo
+#### ➕ Create a Todo
 
 ```bash
 curl -X POST http://localhost:3000/api/todos \
@@ -82,7 +82,7 @@ curl -X POST http://localhost:3000/api/todos \
   -d '{"title": "Buy groceries", "description": "Milk, eggs, bread"}'
 ```
 
-#### Update a Todo
+#### ✏️ Update a Todo
 
 ```bash
 curl -X PUT http://localhost:3000/api/todos/<id> \
@@ -90,7 +90,7 @@ curl -X PUT http://localhost:3000/api/todos/<id> \
   -d '{"completed": true}'
 ```
 
-#### Response Format
+#### 📦 Response Format
 
 All endpoints return a consistent response shape:
 
@@ -111,26 +111,26 @@ All endpoints return a consistent response shape:
 }
 ```
 
-## Project Structure
+## 🏗️ Project Structure
 
 ```
 src/
-├── db/
+├── 🗃️ db/
 │   ├── connection.ts    # Database connection
 │   └── schema.ts        # Drizzle table definitions
-├── models/
+├── 📊 models/
 │   └── todo.model.ts    # Data access layer
-├── views/
+├── 👁️ views/
 │   └── todo.view.ts     # Response formatting
-├── controllers/
+├── 🎮 controllers/
 │   └── todo.controller.ts  # Request handlers
-├── routes/
+├── 🛤️ routes/
 │   ├── todo.routes.ts   # Route definitions
 │   └── todo.schema.ts   # JSON schema validation
-├── app.ts               # Fastify app setup
-└── server.ts            # Entry point
+├── ⚡ app.ts             # Fastify app setup
+└── 🚀 server.ts         # Entry point
 ```
 
-## License
+## 📄 License
 
 MIT
