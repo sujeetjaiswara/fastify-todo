@@ -1,37 +1,37 @@
 import { FastifyRequest, FastifyReply } from 'fastify';
-import TodoModel, { CreateTodoInput, UpdateTodoInput } from '../models/todo.model';
-import TodoView from '../views/todo.view';
+import TodoModel, { CreateTodoInput, UpdateTodoInput } from '../models/todo.model.js';
+import TodoView from '../views/todo.view.js';
 
 const TodoController = {
-  getAll(req: FastifyRequest, reply: FastifyReply) {
-    const todos = TodoModel.findAll();
+  getAll: async (req: FastifyRequest, reply: FastifyReply) => {
+    const todos = await TodoModel.findAll();
     return reply.send(TodoView.success(TodoView.formatMany(todos), 'Todos retrieved'));
   },
 
-  getById(req: FastifyRequest<{ Params: { id: string } }>, reply: FastifyReply) {
-    const todo = TodoModel.findById(req.params.id);
+  getById: async (req: FastifyRequest<{ Params: { id: string } }>, reply: FastifyReply) => {
+    const todo = await TodoModel.findById(req.params.id);
     if (!todo) {
       return reply.code(404).send(TodoView.error('Todo not found'));
     }
     return reply.send(TodoView.success(TodoView.formatOne(todo), 'Todo retrieved'));
   },
 
-  create(req: FastifyRequest<{ Body: CreateTodoInput }>, reply: FastifyReply) {
+  create: async (req: FastifyRequest<{ Body: CreateTodoInput }>, reply: FastifyReply) => {
     const { title, description } = req.body;
-    const todo = TodoModel.create({ title, description });
+    const todo = await TodoModel.create({ title, description });
     return reply.code(201).send(TodoView.success(TodoView.formatOne(todo), 'Todo created'));
   },
 
-  update(req: FastifyRequest<{ Params: { id: string }; Body: UpdateTodoInput }>, reply: FastifyReply) {
-    const todo = TodoModel.update(req.params.id, req.body);
+  update: async (req: FastifyRequest<{ Params: { id: string }; Body: UpdateTodoInput }>, reply: FastifyReply) => {
+    const todo = await TodoModel.update(req.params.id, req.body);
     if (!todo) {
       return reply.code(404).send(TodoView.error('Todo not found'));
     }
     return reply.send(TodoView.success(TodoView.formatOne(todo), 'Todo updated'));
   },
 
-  delete(req: FastifyRequest<{ Params: { id: string } }>, reply: FastifyReply) {
-    const todo = TodoModel.delete(req.params.id);
+  delete: async (req: FastifyRequest<{ Params: { id: string } }>, reply: FastifyReply) => {
+    const todo = await TodoModel.delete(req.params.id);
     if (!todo) {
       return reply.code(404).send(TodoView.error('Todo not found'));
     }

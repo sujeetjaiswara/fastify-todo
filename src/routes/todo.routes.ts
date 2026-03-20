@@ -1,6 +1,6 @@
 import { FastifyInstance } from 'fastify';
-import TodoController from '../controllers/todo.controller';
-import { paramsSchema, createSchema, updateSchema } from './todo.schema';
+import TodoController from '../controllers/todo.controller.js';
+import { paramsSchema, createSchema, updateSchema } from './todo.schema.js';
 
 async function todoRoutes(fastify: FastifyInstance) {
   fastify.get('/todos', TodoController.getAll);

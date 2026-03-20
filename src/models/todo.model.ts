@@ -1,4 +1,6 @@
-import { v4 as uuidv4 } from 'uuid';
+import { eq } from 'drizzle-orm';
+import { db } from '../db/connection.js';
+import { todos, TodoRow } from '../db/schema.js';
 
 export interface Todo {
   id: string;
@@ -20,49 +22,46 @@ export interface UpdateTodoInput {
   completed?: boolean;
 }
 
-const todos = new Map<string, Todo>();
+const toTodo = (row: TodoRow): Todo => ({
+  id: row.id,
+  title: row.title,
+  description: row.description,
+  completed: row.completed,
+  createdAt: row.createdAt.toISOString(),
+  updatedAt: row.updatedAt.toISOString(),
+});
 
 const TodoModel = {
-  findAll(): Todo[] {
-    return Array.from(todos.values());
+  findAll: async (): Promise<Todo[]> => {
+    const rows = await db.select().from(todos);
+    return rows.map(toTodo);
   },
 
-  findById(id: string): Todo | null {
-    return todos.get(id) || null;
+  findById: async (id: string): Promise<Todo | null> => {
+    const rows = await db.select().from(todos).where(eq(todos.id, id));
+    if (rows.length === 0) return null;
+    return toTodo(rows[0]);
   },
 
-  create({ title, description = '' }: CreateTodoInput): Todo {
-    const todo: Todo = {
-      id: uuidv4(),
-      title,
-      description,
-      completed: false,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-    };
-    todos.set(todo.id, todo);
-    return todo;
+  create: async ({ title, description = '' }: CreateTodoInput): Promise<Todo> => {
+    const rows = await db.insert(todos).values({ title, description }).returning();
+    return toTodo(rows[0]);
   },
 
-  update(id: string, data: UpdateTodoInput): Todo | null {
-    const todo = todos.get(id);
-    if (!todo) return null;
-
-    const updated: Todo = {
-      ...todo,
-      ...data,
-      id,
-      updatedAt: new Date().toISOString(),
-    };
-    todos.set(id, updated);
-    return updated;
+  update: async (id: string, data: UpdateTodoInput): Promise<Todo | null> => {
+    const rows = await db
+      .update(todos)
+      .set({ ...data, updatedAt: new Date() })
+      .where(eq(todos.id, id))
+      .returning();
+    if (rows.length === 0) return null;
+    return toTodo(rows[0]);
   },
 
-  delete(id: string): Todo | null {
-    const todo = todos.get(id);
-    if (!todo) return null;
-    todos.delete(id);
-    return todo;
+  delete: async (id: string): Promise<Todo | null> => {
+    const rows = await db.delete(todos).where(eq(todos.id, id)).returning();
+    if (rows.length === 0) return null;
+    return toTodo(rows[0]);
   },
 };
 
